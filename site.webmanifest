@@ -1,0 +1,13 @@
+{
+  "name": "OZS Chess",
+  "short_name": "OZS Chess",
+  "description": "Free chess engine analysis, gambits, puzzles, and opening lessons.",
+  "start_url": "app/",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f2e9",
+  "theme_color": "#1d4d3a",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

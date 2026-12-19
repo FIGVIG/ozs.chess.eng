@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: __OZS_SITE_URL__/sitemap.xml

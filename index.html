@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f2e9">
+  <meta name="description" content="Analyze chess positions on a free online chess board. Explore move evaluations, gambits, puzzles, and opening lessons with OZS Chess.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="__OZS_SITE_URL__/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OZS Chess — Free Chess Engine & Analysis Board">
+  <meta property="og:description" content="Study chess with move-by-move analysis, gambits, puzzles, and opening lessons in your browser.">
+  <meta property="og:url" content="__OZS_SITE_URL__/">
+  <meta property="og:image" content="__OZS_SITE_URL__/favicon.svg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="OZS Chess — Free Chess Engine & Analysis Board">
+  <meta name="twitter:description" content="Study chess with move-by-move analysis, gambits, puzzles, and opening lessons.">
+  <!-- OZS_GOOGLE_VERIFICATION -->
+  <!-- OZS_ADSENSE_HEAD -->
+  <title>Free Chess Engine & Analysis Board | OZS Chess</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "OZS Chess",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any modern web browser",
+    "url": "__OZS_SITE_URL__/",
+    "description": "A browser-based chess analysis board with move evaluations, adjustable engine strength, gambit positions, puzzles, and opening lessons.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root{color-scheme:light;--paper:#f5f2e9;--card:#fffefa;--ink:#17201d;--muted:#68736d;--green:#1d5b45;--line:#e4dfd4;--gold:#d7b76a}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:inherit}
+    .wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+    header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;letter-spacing:-.03em}
+    .brand img{width:42px;height:42px}
+    nav{display:flex;gap:26px;align-items:center;font-size:14px;font-weight:650}
+    nav a{text-decoration:none;color:var(--muted)}
+    nav a:hover{color:var(--green)}
+    .button{display:inline-flex;min-height:48px;align-items:center;justify-content:center;gap:10px;padding:0 20px;border:0;border-radius:14px;background:var(--green);color:#fff;text-decoration:none;font-weight:750;box-shadow:0 8px 22px #1d5b4524}
+    .button:hover{background:#174935}
+    .button.secondary{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+    .hero{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:clamp(32px,7vw,84px);padding:clamp(48px,8vw,96px) 0 78px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-size:12px;text-transform:uppercase;letter-spacing:.13em;font-weight:850}
+    .eyebrow:before{content:"";width:22px;height:2px;background:var(--gold)}
+    h1,h2,h3,p{margin-top:0}
+    h1{max-width:650px;margin:14px 0 20px;font:500 clamp(42px,6vw,72px)/1.02 Georgia,"Times New Roman",serif;letter-spacing:-.045em}
+    .lead{max-width:570px;color:var(--muted);font-size:clamp(17px,2vw,20px);line-height:1.6}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+    .trust{margin-top:20px;color:var(--muted);font-size:13px}
+    .board-card{position:relative;padding:clamp(18px,3vw,30px);border:1px solid #ffffff;border-radius:30px;background:#ebe6dc;box-shadow:0 26px 70px #25372c1b}
+    .board-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;color:var(--muted);font-size:12px;font-weight:700}
+    .live{display:inline-flex;align-items:center;gap:7px;color:var(--green)}
+    .live:before{content:"";width:7px;height:7px;border-radius:50%;background:#24a06f}
+    .board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border-radius:14px;overflow:hidden;border:3px solid #1e293b}
+    .sq{display:grid;place-items:center;position:relative;background:#1f2a3a}
+    .sq:nth-child(16n+1),.sq:nth-child(16n+3),.sq:nth-child(16n+5),.sq:nth-child(16n+7),.sq:nth-child(16n+10),.sq:nth-child(16n+12),.sq:nth-child(16n+14),.sq:nth-child(16n+16){background:#718096}
+    .sq.piece:after{content:"";width:30%;height:30%;border-radius:50%;background:#fff2c3;border:3px solid #17201d;box-shadow:0 4px 6px #0004}
+    .sq.dark-piece:after{background:#7e381b}
+    .arrow{position:absolute;left:32%;top:32%;width:42%;height:42%;border-right:7px solid #287658;transform:rotate(45deg);opacity:.86}
+    .arrow:after{content:"";position:absolute;right:-13px;bottom:-3px;border:12px solid transparent;border-bottom-color:#287658;transform:rotate(45deg)}
+    .board-caption{display:flex;justify-content:space-between;gap:12px;margin-top:14px;color:var(--muted);font-size:12px}
+    section.content{padding:42px 0 74px}
+    .section-intro{max-width:690px;margin-bottom:26px}
+    h2{margin-bottom:10px;font:500 clamp(30px,4vw,44px)/1.12 Georgia,"Times New Roman",serif;letter-spacing:-.035em}
+    .section-intro p,.feature p,.faq p{color:var(--muted)}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .feature{padding:24px;border:1px solid var(--line);border-radius:22px;background:var(--card)}
+    .icon{width:42px;height:42px;display:grid;place-items:center;margin-bottom:18px;border-radius:13px;background:#e2ece4;color:var(--green)}
+    .icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .feature h3{margin-bottom:7px;font-size:17px;letter-spacing:-.02em}
+    .feature p{margin:0;font-size:14px}
+    .study{display:grid;grid-template-columns:1fr auto;align-items:center;gap:28px;padding:clamp(24px,5vw,48px);border-radius:26px;background:#e8e3d8}
+    .study p{max-width:670px;margin:0;color:var(--muted)}
+    .faq{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 30px}
+    .faq article{padding:20px 0;border-top:1px solid var(--line)}
+    .faq h3{margin:0 0 7px;font-size:16px}
+    .faq p{margin:0;font-size:14px}
+    footer{padding:28px 0 38px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+    .foot{display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .foot a{color:var(--green);font-weight:700;text-decoration:none}
+    .ad-unit{width:min(100%,900px);min-height:100px;margin:0 auto 36px;padding:10px 0;border-block:1px solid var(--line);color:var(--muted);font-size:10px;letter-spacing:.12em;text-align:center;text-transform:uppercase}
+    .ad-unit ins{min-height:90px;margin-top:8px}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;gap:36px;padding-top:48px}.board-card{max-width:560px;width:100%;margin-inline:auto}.features{grid-template-columns:1fr 1fr}.study{grid-template-columns:1fr}.study .button{justify-self:start}}
+    @media(max-width:560px){.wrap{width:min(100% - 28px,1120px)}header{height:64px}nav{gap:14px;font-size:12px}nav .nav-about{display:none}.brand{font-size:14px}.brand img{width:36px;height:36px}.nav-cta{min-height:38px;padding:0 12px;font-size:12px}.hero{padding:42px 0 54px}h1{font-size:clamp(39px,11vw,58px)}.actions .button{width:100%}.board-card{padding:14px;border-radius:22px}.features,.faq{grid-template-columns:1fr}.feature{padding:20px}.content{padding:34px 0 54px!important}.foot{align-items:flex-start;flex-direction:column}}
+    @media(max-height:520px) and (orientation:landscape){.hero{grid-template-columns:1fr 1fr;gap:28px;padding:30px 0}.hero h1{font-size:clamp(34px,7vh,56px)}.lead{font-size:15px}.board-card{max-width:420px}.content{padding:28px 0}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="./" aria-label="OZS Chess home"><img src="favicon.svg" width="42" height="42" alt=""><span>OZS Chess</span></a>
+    <nav aria-label="Main navigation"><a class="nav-about" href="#features">Features</a><a class="nav-about" href="#learn">Learn</a><a href="privacy.html">Privacy</a><a class="button nav-cta" href="app/">Open the board</a></nav>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <span class="eyebrow">A calmer way to study chess</span>
+        <h1 id="hero-title">A free chess engine and analysis board for every move.</h1>
+        <p class="lead">Explore candidate moves, understand what the engine sees, and build a stronger game with OZS Chess. Open the board in your browser on phone, tablet, or computer.</p>
+        <div class="actions"><a class="button" href="app/">Open the chess analysis board <span aria-hidden="true">→</span></a><a class="button secondary" href="#features">Explore OZS Chess</a></div>
+        <p class="trust">Free to use · No download needed · Works in a modern browser</p>
+      </div>
+      <div class="board-card" role="img" aria-label="Illustration of a chess board with a suggested move">
+        <div class="board-head"><span>OZS ANALYSIS BOARD</span><span class="live">Ready to explore</span></div>
+        <div class="board">
+          <i class="sq piece dark-piece"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq piece dark-piece"></i>
+          <i class="sq"></i><i class="sq piece dark-piece"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq piece dark-piece"></i><i class="sq"></i>
+          <i class="sq"></i><i class="sq"></i><i class="sq piece"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i>
+          <i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq piece"></i><i class="sq"></i><i class="sq"></i>
+          <i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq piece"></i><i class="sq"></i>
+          <i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq piece"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i>
+          <i class="sq piece"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i>
+          <i class="sq"></i><i class="sq piece"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i>
+          <span class="arrow" aria-hidden="true"></span>
+        </div>
+        <div class="board-caption"><span>Review legal moves and evaluations</span><span>♙ &nbsp; 0.4</span></div>
+      </div>
+    </section>
+    <!-- OZS_ADSENSE_SLOT -->
+    <section class="content" id="features" aria-labelledby="features-title">
+      <div class="section-intro"><span class="eyebrow">Your personal chess studio</span><h2 id="features-title">More than a chess analysis board</h2><p>OZS Chess brings practical study tools together so you can analyze a position, try an idea, and learn from the result.</p></div>
+      <div class="features">
+        <article class="feature"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 17h12M8 14l3-3 2 2 4-5M15 6h2v2"/></svg></div><h3>Chess engine analysis</h3><p>Inspect legal moves, compare candidate lines, and adjust the approximate engine strength to suit your practice.</p></article>
+        <article class="feature"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v5c0 4 3 7 8 9 5-2 8-5 8-9V7zM8 12l2.5 2.5L16 9"/></svg></div><h3>Build your own position</h3><p>Arrange a chess position, choose which color to play, and ask the engine to evaluate the board you created.</p></article>
+        <article class="feature"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h14M7 16h10M8 13l3-3 2 2 4-5M4 5l3 3m0-3L4 8"/></svg></div><h3>Gambits and openings</h3><p>Load popular gambit positions and study opening ideas with guided, interactive lessons.</p></article>
+        <article class="feature"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 20l8-4 8 4zM12 8v4m0 3h.01"/></svg></div><h3>Chess puzzles</h3><p>Practice tactics at different difficulty levels and use the board to work through each position.</p></article>
+        <article class="feature"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h8M8 17h5"/></svg></div><h3>Game review</h3><p>Step through a game and review the decisions that shaped the position.</p></article>
+        <article class="feature"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></div><h3>Study at your pace</h3><p>Use a compact interface on a phone or a roomier layout on a tablet, laptop, or desktop.</p></article>
+      </div>
+    </section>
+    <section class="content" id="learn" aria-labelledby="learn-title">
+      <div class="study"><div><span class="eyebrow">Learn by exploring</span><h2 id="learn-title">Make the position your teacher.</h2><p>Start with a move you are curious about. Compare it with the engine’s candidates, follow a gambit line, or work through an opening lesson. The board is ready whenever you are.</p></div><a class="button" href="app/">Start analyzing</a></div>
+    </section>
+    <section class="content" aria-labelledby="faq-title">
+      <div class="section-intro"><span class="eyebrow">Common questions</span><h2 id="faq-title">Chess analysis, made approachable</h2></div>
+      <div class="faq">
+        <article><h3>Is OZS Chess a free online chess engine?</h3><p>Yes. You can open the OZS Chess analysis board in a modern browser without installing an app. Engine strength can be adjusted for practice; its rating is approximate and can vary by device.</p></article>
+        <article><h3>Can I analyze my own chess position?</h3><p>Yes. Use the board editor to place pieces, select the side to play, and submit the position for analysis.</p></article>
+        <article><h3>Does the chess analysis board work on phones?</h3><p>OZS Chess adapts its layout to narrow and wide screens, including phone portrait and landscape orientations. A larger screen gives more room for candidate move details.</p></article>
+        <article><h3>Can I practice gambits and tactics?</h3><p>Yes. The app includes opening presets, interactive opening lessons, and chess puzzles at several difficulty levels.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap foot"><span>© <span id="year">2026</span> OZS Chess · A personal chess study studio</span><span><a href="privacy.html">Privacy</a> · <a href="app/">Open the analysis board</a></span></div></footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
